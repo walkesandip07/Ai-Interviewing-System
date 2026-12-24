@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIS - AI Communication & Speech Trainer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-4">
+
+    <!-- Top Navigation Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <h2 class="text-primary m-0">🎙️ AI Communication & Mock Interview Trainer</h2>
+        <a href="index.html" class="btn btn-outline-secondary">← Back to Question Bank</a>
+    </div>
+
+    <!-- Mode Selection -->
+    <div class="row mb-4">
+        <div class="col-md-5">
+            <label for="practiceMode" class="form-label fw-bold">Select Conversation Domain:</label>
+            <select id="practiceMode" class="form-select">
+                <option value="Casual">Casual Chat (Daily Catch-up)</option>
+                <option value="HR">HR & Behavioral Interview</option>
+                <option value="Technical">Technical Discussion (Java, Spring, SQL)</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+            <button class="btn btn-success w-100 fw-bold" onclick="startConversation()">Start Practice Session</button>
+        </div>
+    </div>
+
+    <!-- AI Output & Interactive Audio Controls -->
+    <div class="card mb-4 shadow-sm border-0">
+        <div class="card-header bg-dark text-white fw-bold">🤖 AI Assistant Output</div>
+        <div class="card-body">
+            <p id="aiSpeechText" class="lead text-dark mb-0">Select a domain above and click "Start Practice Session" to begin talking with your AI coach...</p>
+        </div>
+    </div>
+
+    <!-- User Recording & Temporary Audio Storage -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-info text-white fw-bold">🎙️ Your Voice Reply & Recorder</div>
+        <div class="card-body">
+
+            <!-- Recording Controls -->
+            <div class="mb-3 d-flex align-items-center">
+                <button id="recordBtn" class="btn btn-danger fw-bold" onclick="toggleRecording()" disabled>🔴 Start Recording Reply</button>
+                <span id="recordingStatus" class="ms-3 text-muted">Select domain and click 'Start Practice Session'...</span>
+            </div>
+
+            <!-- Audio Playback for User Review -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Temporary Audio Review:</label>
+                <audio id="audioPlayback" controls class="w-100 mb-2"></audio>
+            </div>
+
+            <!-- Transcribed Text -->
+            <div class="mb-4">
+                <strong class="d-block mb-1">Captured Transcript:</strong>
+                <p id="userTranscribedText" class="p-3 bg-light rounded border text-secondary">Your spoken reply will appear here...</p>
+            </div>
+
+            <!-- Multi-Turn Action Controls -->
+            <div class="d-flex gap-2">
+                <button class="btn btn-success fw-bold" onclick="submitAndContinue()">➡️ Submit Response & Continue</button>
+                <button class="btn btn-outline-primary" onclick="evaluateAnswer()">📊 Evaluate Feedback</button>
+            </div>
+
+            <!-- Feedback Output Box -->
+            <div id="evaluationResult" class="mt-3 p-3 bg-white border rounded shadow-sm" style="display:none;"></div>
+        </div>
+    </div>
+</div>
+
+<script src="communication.js"></script>
+</body>
+</html>
